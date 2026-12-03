@@ -130,7 +130,7 @@ else:
         .mark_rect()
         .encode(
             x=alt.X("calendar_month:O", title="Calendar month"),
-            y=alt.Y("route:N", sort=list(order), title=None, axis=alt.Axis(labelLimit=260)),
+            y=alt.Y("route:N", sort=list(order), title=None, axis=alt.Axis(labelLimit=340)),
             color=alt.Color(
                 "avg_delay_min:Q",
                 title="Avg delay (min)",
@@ -183,7 +183,7 @@ else:
                     axis=alt.Axis(format="%"),
                     scale=alt.Scale(domain=[0, 1]),
                 ),
-                y=alt.Y("route:N", sort=order, title=None, axis=alt.Axis(labelLimit=260)),
+                y=alt.Y("route:N", sort=order, title=None, axis=alt.Axis(labelLimit=340)),
                 tooltip=tooltip,
             )
             .properties(title=title, height=24 * top_n)

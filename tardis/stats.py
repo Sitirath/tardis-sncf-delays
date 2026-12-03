@@ -14,9 +14,20 @@ MIN_TRAINS = 30
 
 
 def add_route_label(df: pd.DataFrame) -> pd.DataFrame:
-    """Add a readable ``route`` column: "DEPARTURE → ARRIVAL"."""
+    """Add a readable ``route`` column: "DEPARTURE → ARRIVAL (service)".
+
+    A route is a departure station, an arrival station and a service (National or
+    International): the key of the SNCF dataset and the unit the model predicts.
+    """
     df = df.copy()
-    df["route"] = df["departure_station"] + " → " + df["arrival_station"]
+    df["route"] = (
+        df["departure_station"]
+        + " → "
+        + df["arrival_station"]
+        + " ("
+        + df["service"].astype(str)
+        + ")"
+    )
     return df
 
 

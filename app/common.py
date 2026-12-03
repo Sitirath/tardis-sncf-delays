@@ -114,7 +114,7 @@ def route_key(row) -> str:
 
 def with_key(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
-    df["key"] = df["route"] + " (" + df["service"].astype(str) + ")"
+    df["key"] = df["route"]  # "DEPARTURE → ARRIVAL (service)", see add_route_label
     return df
 
 

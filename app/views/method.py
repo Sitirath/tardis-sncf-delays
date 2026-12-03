@@ -10,6 +10,7 @@ from common import (
     fmt_pct,
     get_replay,
     load_cleaning_report,
+    load_data,
     load_metrics,
     source_footer,
 )
@@ -28,11 +29,23 @@ versions = ", ".join(f"{k} {v}" for k, v in m["library_versions"].items())
 
 st.title("Method & limits")
 
+data = load_data()
+n_routes = data["route"].nunique()
+pairs = data.groupby(["departure_station", "arrival_station"], observed=True)["service"].nunique()
+st.info(
+    "**Route** — a departure station, an arrival station and a service (National or "
+    "International): the key of the SNCF dataset and the unit the model predicts. "
+    f"The clean data has **{n_routes} routes** over {len(pairs)} departure → arrival station "
+    f"pairs ({int((pairs > 1).sum())} pairs run in both services). Every count of routes in this "
+    "dashboard uses this definition; the map draws one line per pair of stations, merging "
+    "directions and services."
+)
+
 # ----------------------------------------------------------------------------- question
 st.header("The question")
 st.markdown(
     f"""
-For a TGV route (departure, arrival, National or International service) and a month *t*, predict
+For a route and a month *t*, predict
 the **average arrival delay of all its trains** (`{TARGET}`), using only information available
 **before** *t*: 1 month ahead (history up to *t−1*) and 2 months ahead (history up to *t−2*).
 
