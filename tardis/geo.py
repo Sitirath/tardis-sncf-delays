@@ -146,38 +146,40 @@ def load_stations(path: Path = STATIONS_PATH) -> pd.DataFrame:
 
 
 def route_segments(df: pd.DataFrame, stations: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
-    """Aggregate a (filtered) frame into one segment per pair of placed stations.
+    """Aggregate a (filtered) frame into one map line per pair of placed stations.
 
-    Both directions of a pair share the same line, so the colour is the delay weighted by
-    trains run over both directions; the details of each direction are kept for the tooltip.
-    Returns the segments and counts of routes shown / excluded (directed routes).
+    A route is (departure, arrival, service). Both directions and both services of a station
+    pair share the same line, so its colour is the delay weighted by trains run over all of
+    them; the detail of each route is kept for the tooltip. Returns the lines and the number
+    of routes shown / excluded (a route is excluded when one of its stations is not placed).
     """
     placed = stations.dropna(subset=["latitude", "longitude"]).set_index("station")
     work = df.assign(delay_x_trains=df[TARGET] * df["n_circulated"])
-    directed = (
-        work.groupby(["departure_station", "arrival_station"], observed=True)[
+    routes = (
+        work.groupby(["departure_station", "arrival_station", "service"], observed=True)[
             ["delay_x_trains", "n_circulated"]
         ]
         .sum()
         .reset_index()
     )
-    directed = directed[directed["n_circulated"] > 0]
-    directed["avg_delay_min"] = directed["delay_x_trains"] / directed["n_circulated"]
-    ok = directed["departure_station"].isin(placed.index) & directed["arrival_station"].isin(
+    routes = routes[routes["n_circulated"] > 0]
+    routes["avg_delay_min"] = routes["delay_x_trains"] / routes["n_circulated"]
+    ok = routes["departure_station"].isin(placed.index) & routes["arrival_station"].isin(
         placed.index
     )
     counts = {"routes_shown": int(ok.sum()), "routes_excluded": int((~ok).sum())}
-    counts["excluded_routes"] = sorted(
-        f"{a} → {b}" for a, b in directed.loc[~ok, ["departure_station", "arrival_station"]].values
-    )
-    shown = directed[ok].copy()
+    excluded = routes.loc[~ok, ["departure_station", "arrival_station", "service"]].values
+    counts["excluded_routes"] = sorted(f"{a} → {b} ({s})" for a, b, s in excluded)
+    shown = routes[ok].copy()
     shown["a"] = shown[["departure_station", "arrival_station"]].min(axis=1)
     shown["b"] = shown[["departure_station", "arrival_station"]].max(axis=1)
     shown["detail"] = (
         shown["departure_station"]
         + " → "
         + shown["arrival_station"]
-        + ": "
+        + " ("
+        + shown["service"].astype(str)
+        + "): "
         + shown["avg_delay_min"].map("{:.1f} min".format)
         + " ("
         + shown["n_circulated"].map("{:,}".format)

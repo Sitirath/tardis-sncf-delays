@@ -23,8 +23,9 @@ st_table = stations()
 
 st.title("Map of TGV routes")
 st.caption(
-    "Each line joins two stations; its colour is the average arrival delay weighted by trains "
-    "run, over both directions of the route. Hover a dot for the details of each direction."
+    "Each line joins two stations. Its colour is the average arrival delay weighted by trains "
+    "run, over every route between them (both directions, National and International). "
+    "Hover the dot in the middle of a line for the detail of each route."
 )
 
 # ----------------------------------------------------------------------------- filters
@@ -61,10 +62,11 @@ seg, counts = route_segments(view, st_table)
 placed = st_table.dropna(subset=["latitude", "longitude"])
 total = counts["routes_shown"] + counts["routes_excluded"]
 st.info(
-    f"**{counts['routes_shown']} of {total} routes shown** "
-    f"({len(seg)} lines, both directions merged). "
+    f"**{counts['routes_shown']} of {total} routes shown**, drawn as {len(seg)} lines "
+    "(one per pair of stations). "
     f"{counts['routes_excluded']} routes excluded because one of their stations is not placed "
-    "on the map (foreign stations and the grouped label ITALIE)."
+    "on the map (foreign stations and the grouped label ITALIE). Routes are defined on the "
+    "Method & limits page."
 )
 
 # ----------------------------------------------------------------------------- map
@@ -155,7 +157,7 @@ top = seg.sort_values("avg_delay_min", ascending=False).head(10)
 st.dataframe(
     pd.DataFrame(
         {
-            "Line": top["a"] + " ↔ " + top["b"],
+            "Line (both directions, all services)": top["a"] + " ↔ " + top["b"],
             "Average delay": top["avg_delay_min"].map(fmt_min),
             "Trains run": top["trains"],
         }

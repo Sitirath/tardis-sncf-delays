@@ -78,20 +78,23 @@ def test_route_segments_merge_directions_and_count_exclusions():
     )
     df = pd.DataFrame(
         {
-            "departure_station": ["A", "B", "A"],
-            "arrival_station": ["B", "A", "X"],
-            "avg_delay_all_arrival_min": [2.0, 6.0, 9.0],
-            "n_circulated": [100, 300, 50],
+            "departure_station": ["A", "B", "A", "A"],
+            "arrival_station": ["B", "A", "B", "X"],
+            "service": ["National", "National", "International", "National"],
+            "avg_delay_all_arrival_min": [2.0, 6.0, 10.0, 9.0],
+            "n_circulated": [100, 300, 100, 50],
         }
     )
     seg, counts = route_segments(df, stations)
-    assert counts["routes_shown"] == 2
+    # Routes are (departure, arrival, service): A→B National, B→A National, A→B International
+    assert counts["routes_shown"] == 3
     assert counts["routes_excluded"] == 1
-    assert counts["excluded_routes"] == ["A → X"]
-    assert len(seg) == 1
-    # Weighted by trains over both directions: (2*100 + 6*300) / 400 = 5.0
-    assert seg.loc[0, "avg_delay_min"] == pytest.approx(5.0)
-    assert seg.loc[0, "trains"] == 400
+    assert counts["excluded_routes"] == ["A → X (National)"]
+    assert len(seg) == 1  # one line for the station pair A–B
+    # Weighted by trains over both directions and services: (200 + 1800 + 1000) / 500 = 6.0
+    assert seg.loc[0, "avg_delay_min"] == pytest.approx(6.0)
+    assert seg.loc[0, "trains"] == 500
+    assert seg.loc[0, "detail"].count("<br>") == 2
 
 
 def test_build_stations_matching_rules():
