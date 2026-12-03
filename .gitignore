@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+my_venv/
+myfirstproject/
+
+# Secrets
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw and generated data (download it yourself, see README)
+dataset.csv
+cleaned_dataset.csv
+data/
+*.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
