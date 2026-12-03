@@ -1,27 +1,24 @@
-import streamlit as st
-import matplotlib.pyplot as plt
-import seaborn as sns
-import pandas as pd
 import altair as alt
-import plotly.express as px
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+import streamlit as st
 
-st.set_page_config(
-    page_title="Tardis Dashboard - Analyses des retards",
-    layout="wide")
+st.set_page_config(page_title="Tardis Dashboard - Analyses des retards", layout="wide")
 
 alt.themes.enable("dark")
 
-df = pd.read_csv("cleaned_dataset.csv", sep=',')
+df = pd.read_csv("cleaned_dataset.csv", sep=",")
 
 with st.sidebar:
-    st.title('Station Dashdoard')
+    st.title("Station Dashdoard")
 
     station_departure = sorted(df["Departure station"].dropna().unique())
     station_arrival = sorted(df["Arrival station"].dropna().unique())
     years = sorted(df["an_née"].dropna().unique())
     day_weeks = sorted(df["jour_semaine"].dropna().unique())
-    
-    selected_year = st.selectbox("Année", years, index=len(years)-1)
+
+    selected_year = st.selectbox("Année", years, index=len(years) - 1)
     selected_departure = st.multiselect("Station de départ", station_departure)
     selected_arrival = st.multiselect("Station d'arrivée", station_arrival)
     selected_days = st.multiselect("jours de la semaine", day_weeks)
@@ -79,7 +76,7 @@ slot_pct = [
     "Pct delay due to passenger handling (crowding, disabled persons, connections)",
 ]
 
-causes_moyennes= df_filtered[slot_pct].mean().sort_values(ascending=False)
+causes_moyennes = df_filtered[slot_pct].mean().sort_values(ascending=False)
 
 st.bar_chart(causes_moyennes)
 
