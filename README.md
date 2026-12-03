@@ -1,9 +1,11 @@
 # tardis-sncf-delays
 
-Description of the Tardis project:
-The project consists of cleaning and analyzing historical data provided by the SNCF regarding train delays, developing a predictive model and presenting the findings using an interactive streamlit dashboard.
+Cleaning, analysis and prediction of SNCF TGV delays, presented in an interactive
+Streamlit dashboard.
 
-The project started on April 12, 2025 and ended on May 23, 2025.
+- **v1** (branch `main`): Epitech team project "Tardis" (G-AIA-210), April 12 – May 23, 2025.
+- **v2** (this rework, in progress): a personal rewrite with a reproducible data pipeline,
+  a time-aware predictive model and a new dashboard.
 
 ## Data
 
@@ -46,10 +48,12 @@ python -m tardis.cleaning         # -> data/processed/tgv_regularity_clean.csv
 - The number of rows removed by each rule and the missing-value rate per column (before and
   after) are written to `cleaning_report.json`.
 
-### Legacy v1 workflow
+### Legacy v1 files
 
-The original team notebooks (`tardis_eda.ipynb`, `tardis_model.ipynb`) and dashboard
-(`tardis_dashboard.py`) are kept for reference and will be replaced during the v2 rework.
+`tardis_eda.ipynb`, `tardis_model.ipynb` and `tardis_dashboard.py` are the original team
+files, kept for reference only. They are **not** part of the v2 pipeline and do not run on
+its output (they expect the v1 file names and column names). They will be replaced during
+the rework.
 
 ## Credits
 
