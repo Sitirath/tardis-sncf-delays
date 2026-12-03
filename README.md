@@ -68,12 +68,11 @@ streamlit run app/dashboard.py    # dashboard (downloads and cleans the data if 
 - The number of rows removed by each rule and the missing-value rate per column (before and
   after) are written to `cleaning_report.json`.
 
-### Legacy v1 files
+### Team version (v1)
 
-`tardis_eda.ipynb` and `tardis_model.ipynb` are the original team notebooks, kept for
-reference only. They are **not** part of the v2 pipeline and do not run on its output (they
-expect the v1 file names and column names). The v1 dashboard (`tardis_dashboard.py`) has
-been replaced by `app/dashboard.py`.
+The original Epitech team version (notebooks `tardis_eda.ipynb`, `tardis_model.ipynb` and
+`tardis_dashboard.py`) is no longer in this branch. It remains available, unchanged, through
+the tag [`v1.0`](../../tree/v1.0) (`git checkout v1.0`).
 
 ## Credits
 
