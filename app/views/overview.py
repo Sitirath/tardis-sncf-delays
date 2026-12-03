@@ -189,6 +189,8 @@ else:
             .properties(title=title, height=24 * top_n)
         )
         show_chart(bars)
+        if ascending and frame["route"].str.contains("ITALIE").any():
+            st.caption("ITALIE is a grouped label in the SNCF source, not a station.")
     st.caption(
         f"Routes with at least {min_months} month(s) of ≥ {MIN_TRAINS} trains in the selection "
         f"({len(ranking)} routes ranked)."
