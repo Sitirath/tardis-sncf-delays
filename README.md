@@ -12,6 +12,11 @@ This repository is a personal rework (v2) of the Epitech team project "Tardis" (
 April 12 – May 23, 2025). The team version is kept unchanged under the tag
 [`v1.0`](https://github.com/Sitirath/tardis-sncf-delays/tree/v1.0).
 
+**What a route is.** Throughout this project, a *route* is a departure station, an arrival
+station and a service (National or International): the key of the SNCF dataset and the unit
+the model predicts. The clean data has 146 routes between 130 departure → arrival station
+pairs (16 pairs run in both services).
+
 ## Contents
 
 - [The dashboard](#the-dashboard)
@@ -28,7 +33,7 @@ April 12 – May 23, 2025). The team version is kept unchanged under the tag
 | Page | What it shows |
 |---|---|
 | **Overview** | Weighted average delay, trains run and punctuality; trend 2018–2026; route × calendar-month heatmap; most and least punctual routes; filters by years, service and routes |
-| **Map** | Routes between placed stations, coloured by weighted average delay; filters by year, month and service; number of routes shown and excluded |
+| **Map** | One line per pair of placed stations (both directions and services merged), coloured by weighted average delay; filters by year, month and service; number of routes shown and excluded |
 | **Forecast** | Next month and the month after for any active route, with an 80 % interval; the value of every input used; replay of 2025–2026 (predicted vs actual) |
 | **Compare two scenarios** | Two routes for one month, or two months for one route, side by side; says when the intervals overlap |
 | **Method & limits** | Test metrics against baselines, real interval coverage, data limits — all read from `results/metrics.json` |
@@ -193,8 +198,8 @@ not causes.
   - The routes that do get a forecast but were absent from training use the global mean
     instead of their own usual level, and the dashboard warns about it.
 - **Stations.**
-  - The map leaves out foreign stations and ITALIE (a grouped label of the source, not a
-    station): 16 of 130 directed routes.
+  - The map leaves out the routes that use a foreign station or ITALIE (a grouped label of
+    the source, not a station): 18 of 146 routes.
   - The data does not say whether LILLE means Lille Flandres or Lille Europe, so it is
     drawn between the two.
 
