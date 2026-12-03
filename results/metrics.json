@@ -1,0 +1,929 @@
+{
+  "target": "avg_delay_all_arrival_min",
+  "splits": {
+    "train": [
+      "2018-01",
+      "2023-12"
+    ],
+    "validation": [
+      "2024-01",
+      "2024-12"
+    ],
+    "test": [
+      "2025-01",
+      "2026-09"
+    ]
+  },
+  "covid_period": [
+    "2020-03",
+    "2021-06"
+  ],
+  "min_trains_scope": 30,
+  "selection_metric": "validation MAE (all rows)",
+  "library_versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "horizons": {
+    "1_month_ahead": {
+      "validation": {
+        "rows": {
+          "train": 6758,
+          "validation": 1428,
+          "test": 2515
+        },
+        "baselines": {
+          "baseline_train_mean": {
+            "all_rows": {
+              "mae": 2.6008,
+              "rmse": 3.5576,
+              "r2": -0.0195,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.598,
+              "rmse": 3.5545,
+              "r2": -0.0185,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 2.4212,
+              "rmse": 3.1865,
+              "r2": -0.002,
+              "n": 1428
+            }
+          },
+          "baseline_previous_month": {
+            "all_rows": {
+              "mae": 2.8385,
+              "rmse": 4.0523,
+              "r2": -0.3227,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.8127,
+              "rmse": 4.0091,
+              "r2": -0.2957,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 2.57,
+              "rmse": 3.5139,
+              "r2": -0.2186,
+              "n": 1428
+            }
+          },
+          "baseline_same_month_last_year": {
+            "all_rows": {
+              "mae": 2.6722,
+              "rmse": 3.8263,
+              "r2": -0.1793,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.6619,
+              "rmse": 3.8073,
+              "r2": -0.1685,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 2.3572,
+              "rmse": 3.2299,
+              "r2": -0.0295,
+              "n": 1428
+            }
+          }
+        },
+        "ridge__with_covid": {
+          "train_rows": 6758,
+          "best_params": {
+            "model__alpha": 100.0
+          },
+          "cv_mae": 2.3346,
+          "validation": {
+            "all_rows": {
+              "mae": 2.1152,
+              "rmse": 3.0139,
+              "r2": 0.2683,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.1076,
+              "rmse": 3.011,
+              "r2": 0.2691,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.9152,
+              "rmse": 2.5854,
+              "r2": 0.3403,
+              "n": 1428
+            }
+          }
+        },
+        "random_forest__with_covid": {
+          "train_rows": 6758,
+          "best_params": {
+            "model__max_depth": 10,
+            "model__max_features": 0.33,
+            "model__min_samples_leaf": 20
+          },
+          "cv_mae": 2.2316,
+          "validation": {
+            "all_rows": {
+              "mae": 2.0965,
+              "rmse": 2.9805,
+              "r2": 0.2844,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.0897,
+              "rmse": 2.9782,
+              "r2": 0.285,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.8924,
+              "rmse": 2.5415,
+              "r2": 0.3626,
+              "n": 1428
+            }
+          }
+        },
+        "gradient_boosting__with_covid": {
+          "train_rows": 6758,
+          "best_params": {
+            "model__l2_regularization": 1.0,
+            "model__learning_rate": 0.03,
+            "model__max_leaf_nodes": 15,
+            "model__min_samples_leaf": 20
+          },
+          "cv_mae": 2.4013,
+          "validation": {
+            "all_rows": {
+              "mae": 2.15,
+              "rmse": 3.0344,
+              "r2": 0.2583,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.1461,
+              "rmse": 3.0357,
+              "r2": 0.2571,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.9403,
+              "rmse": 2.5916,
+              "r2": 0.3372,
+              "n": 1428
+            }
+          }
+        },
+        "ridge__without_covid": {
+          "train_rows": 5270,
+          "best_params": {
+            "model__alpha": 100.0
+          },
+          "cv_mae": 2.2031,
+          "validation": {
+            "all_rows": {
+              "mae": 2.1696,
+              "rmse": 3.0517,
+              "r2": 0.2498,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.1605,
+              "rmse": 3.0461,
+              "r2": 0.252,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.9499,
+              "rmse": 2.6095,
+              "r2": 0.328,
+              "n": 1428
+            }
+          }
+        },
+        "random_forest__without_covid": {
+          "train_rows": 5270,
+          "best_params": {
+            "model__max_depth": 10,
+            "model__max_features": 0.33,
+            "model__min_samples_leaf": 20
+          },
+          "cv_mae": 2.1415,
+          "validation": {
+            "all_rows": {
+              "mae": 2.1153,
+              "rmse": 2.9704,
+              "r2": 0.2893,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.1082,
+              "rmse": 2.9678,
+              "r2": 0.29,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.9043,
+              "rmse": 2.532,
+              "r2": 0.3673,
+              "n": 1428
+            }
+          }
+        },
+        "gradient_boosting__without_covid": {
+          "train_rows": 5270,
+          "best_params": {
+            "model__l2_regularization": 1.0,
+            "model__learning_rate": 0.03,
+            "model__max_leaf_nodes": 15,
+            "model__min_samples_leaf": 20
+          },
+          "cv_mae": 2.3469,
+          "validation": {
+            "all_rows": {
+              "mae": 2.1696,
+              "rmse": 3.0443,
+              "r2": 0.2535,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.1674,
+              "rmse": 3.0451,
+              "r2": 0.2525,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.9533,
+              "rmse": 2.5918,
+              "r2": 0.3371,
+              "n": 1428
+            }
+          }
+        }
+      },
+      "selected": {
+        "model": "random_forest",
+        "covid_treatment": "with_covid",
+        "best_params": {
+          "model__max_depth": 10,
+          "model__max_features": 0.33,
+          "model__min_samples_leaf": 20
+        },
+        "validation_mae": 2.0965,
+        "best_baseline": "baseline_train_mean",
+        "best_baseline_validation_mae": 2.6008
+      },
+      "interval": {
+        "alpha": 0.2,
+        "nominal_coverage": 0.8,
+        "cross_calibration_on_validation": {
+          "constant": {
+            "coverage": 0.7802,
+            "mean_width_min": 6.1732,
+            "interval_score": 10.7997
+          },
+          "normalized": {
+            "coverage": 0.7997,
+            "mean_width_min": 6.7812,
+            "interval_score": 10.6372
+          }
+        },
+        "selected": "normalized",
+        "method": "normalized",
+        "q": 1.062126,
+        "sigma_floor": 1.817724
+      },
+      "permutation_importance_validation": [
+        {
+          "feature": "route (train mean / std)",
+          "mae_increase": 0.2845,
+          "std": 0.0297
+        },
+        {
+          "feature": "lag_1",
+          "mae_increase": 0.0465,
+          "std": 0.0196
+        },
+        {
+          "feature": "month_sin",
+          "mae_increase": 0.0292,
+          "std": 0.0063
+        },
+        {
+          "feature": "rolling_mean_6",
+          "mae_increase": 0.0207,
+          "std": 0.0029
+        },
+        {
+          "feature": "avg_journey_time_min",
+          "mae_increase": 0.0045,
+          "std": 0.0009
+        },
+        {
+          "feature": "lag_12",
+          "mae_increase": 0.0031,
+          "std": 0.0045
+        },
+        {
+          "feature": "n_scheduled_lag_1",
+          "mae_increase": 0.0023,
+          "std": 0.0016
+        },
+        {
+          "feature": "lag_3",
+          "mae_increase": 0.0008,
+          "std": 0.0027
+        },
+        {
+          "feature": "is_international",
+          "mae_increase": -0.0009,
+          "std": 0.0004
+        },
+        {
+          "feature": "lag_2",
+          "mae_increase": -0.0057,
+          "std": 0.0028
+        },
+        {
+          "feature": "month_cos",
+          "mae_increase": -0.0063,
+          "std": 0.0075
+        },
+        {
+          "feature": "rolling_mean_3",
+          "mae_increase": -0.011,
+          "std": 0.0064
+        }
+      ],
+      "test": {
+        "point": {
+          "baseline_train_mean": {
+            "all_rows": {
+              "mae": 3.6506,
+              "rmse": 5.2762,
+              "r2": -0.2165,
+              "n": 2515
+            },
+            "min_30_trains": {
+              "mae": 3.6079,
+              "rmse": 5.2059,
+              "r2": -0.2256,
+              "n": 2460
+            },
+            "weighted_by_trains": {
+              "mae": 3.2588,
+              "rmse": 4.653,
+              "r2": -0.1695,
+              "n": 2515
+            }
+          },
+          "baseline_previous_month": {
+            "all_rows": {
+              "mae": 3.0675,
+              "rmse": 4.2191,
+              "r2": 0.2221,
+              "n": 2515
+            },
+            "min_30_trains": {
+              "mae": 2.9689,
+              "rmse": 4.0147,
+              "r2": 0.2711,
+              "n": 2460
+            },
+            "weighted_by_trains": {
+              "mae": 2.8128,
+              "rmse": 3.7847,
+              "r2": 0.2263,
+              "n": 2515
+            }
+          },
+          "baseline_same_month_last_year": {
+            "all_rows": {
+              "mae": 3.2687,
+              "rmse": 4.552,
+              "r2": 0.0945,
+              "n": 2515
+            },
+            "min_30_trains": {
+              "mae": 3.2021,
+              "rmse": 4.424,
+              "r2": 0.1149,
+              "n": 2460
+            },
+            "weighted_by_trains": {
+              "mae": 2.9475,
+              "rmse": 3.995,
+              "r2": 0.1379,
+              "n": 2515
+            }
+          },
+          "selected_model": {
+            "all_rows": {
+              "mae": 2.5492,
+              "rmse": 3.6638,
+              "r2": 0.4134,
+              "n": 2515
+            },
+            "min_30_trains": {
+              "mae": 2.4883,
+              "rmse": 3.5538,
+              "r2": 0.4289,
+              "n": 2460
+            },
+            "weighted_by_trains": {
+              "mae": 2.2964,
+              "rmse": 3.2531,
+              "r2": 0.4284,
+              "n": 2515
+            }
+          }
+        },
+        "interval": {
+          "all_rows": {
+            "coverage": 0.7149,
+            "mean_width_min": 6.582,
+            "interval_score": 13.2076,
+            "n": 2515
+          },
+          "min_30_trains": {
+            "coverage": 0.7183,
+            "mean_width_min": 6.5132,
+            "interval_score": 12.898,
+            "n": 2460
+          },
+          "routes_seen_in_train": {
+            "coverage": 0.7149,
+            "mean_width_min": 6.582,
+            "interval_score": 13.2076,
+            "n": 2515
+          },
+          "routes_unseen_in_train": {
+            "n": 0
+          },
+          "unseen_routes_count": 0
+        },
+        "excluded_by_history_rule": {
+          "rows": 68,
+          "rows_on_routes_unseen_in_train": 66,
+          "routes_unseen_in_train": 16,
+          "note": "No prediction is made for these rows: they lack at least one history feature (routes unseen in train start in 2025 and have no 12-month history), so interval coverage cannot be measured for them under the validated protocol."
+        }
+      }
+    },
+    "2_month_ahead": {
+      "validation": {
+        "rows": {
+          "train": 6747,
+          "validation": 1428,
+          "test": 2513
+        },
+        "baselines": {
+          "baseline_train_mean": {
+            "all_rows": {
+              "mae": 2.6009,
+              "rmse": 3.5614,
+              "r2": -0.0217,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.598,
+              "rmse": 3.5582,
+              "r2": -0.0206,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 2.4189,
+              "rmse": 3.1878,
+              "r2": -0.0029,
+              "n": 1428
+            }
+          },
+          "baseline_last_known_month_lag_2": {
+            "all_rows": {
+              "mae": 2.6445,
+              "rmse": 3.8766,
+              "r2": -0.2105,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.6082,
+              "rmse": 3.7755,
+              "r2": -0.1491,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 2.3608,
+              "rmse": 3.3366,
+              "r2": -0.0987,
+              "n": 1428
+            }
+          },
+          "baseline_same_month_last_year": {
+            "all_rows": {
+              "mae": 2.6722,
+              "rmse": 3.8263,
+              "r2": -0.1793,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.6619,
+              "rmse": 3.8073,
+              "r2": -0.1685,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 2.3572,
+              "rmse": 3.2299,
+              "r2": -0.0295,
+              "n": 1428
+            }
+          }
+        },
+        "ridge__with_covid": {
+          "train_rows": 6747,
+          "best_params": {
+            "model__alpha": 100.0
+          },
+          "cv_mae": 2.4277,
+          "validation": {
+            "all_rows": {
+              "mae": 2.0583,
+              "rmse": 2.9727,
+              "r2": 0.2882,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.0523,
+              "rmse": 2.9709,
+              "r2": 0.2885,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.8455,
+              "rmse": 2.5289,
+              "r2": 0.3689,
+              "n": 1428
+            }
+          }
+        },
+        "random_forest__with_covid": {
+          "train_rows": 6747,
+          "best_params": {
+            "model__max_depth": 10,
+            "model__max_features": 0.33,
+            "model__min_samples_leaf": 20
+          },
+          "cv_mae": 2.3345,
+          "validation": {
+            "all_rows": {
+              "mae": 2.0172,
+              "rmse": 2.9156,
+              "r2": 0.3153,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.0139,
+              "rmse": 2.9155,
+              "r2": 0.3148,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.8012,
+              "rmse": 2.4584,
+              "r2": 0.4036,
+              "n": 1428
+            }
+          }
+        },
+        "gradient_boosting__with_covid": {
+          "train_rows": 6747,
+          "best_params": {
+            "model__l2_regularization": 1.0,
+            "model__learning_rate": 0.03,
+            "model__max_leaf_nodes": 15,
+            "model__min_samples_leaf": 50
+          },
+          "cv_mae": 2.5381,
+          "validation": {
+            "all_rows": {
+              "mae": 2.1076,
+              "rmse": 3.0237,
+              "r2": 0.2635,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.1028,
+              "rmse": 3.0241,
+              "r2": 0.2628,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.8805,
+              "rmse": 2.5443,
+              "r2": 0.3612,
+              "n": 1428
+            }
+          }
+        },
+        "ridge__without_covid": {
+          "train_rows": 5271,
+          "best_params": {
+            "model__alpha": 100.0
+          },
+          "cv_mae": 2.3434,
+          "validation": {
+            "all_rows": {
+              "mae": 2.0958,
+              "rmse": 2.9713,
+              "r2": 0.2888,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.0884,
+              "rmse": 2.968,
+              "r2": 0.2899,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.8628,
+              "rmse": 2.5097,
+              "r2": 0.3784,
+              "n": 1428
+            }
+          }
+        },
+        "random_forest__without_covid": {
+          "train_rows": 5271,
+          "best_params": {
+            "model__max_depth": 10,
+            "model__max_features": 0.33,
+            "model__min_samples_leaf": 20
+          },
+          "cv_mae": 2.2454,
+          "validation": {
+            "all_rows": {
+              "mae": 2.035,
+              "rmse": 2.9074,
+              "r2": 0.3191,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.0311,
+              "rmse": 2.9059,
+              "r2": 0.3193,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.8164,
+              "rmse": 2.4551,
+              "r2": 0.4052,
+              "n": 1428
+            }
+          }
+        },
+        "gradient_boosting__without_covid": {
+          "train_rows": 5271,
+          "best_params": {
+            "model__l2_regularization": 0.0,
+            "model__learning_rate": 0.03,
+            "model__max_leaf_nodes": 15,
+            "model__min_samples_leaf": 50
+          },
+          "cv_mae": 2.4648,
+          "validation": {
+            "all_rows": {
+              "mae": 2.1014,
+              "rmse": 3.0087,
+              "r2": 0.2708,
+              "n": 1428
+            },
+            "min_30_trains": {
+              "mae": 2.0949,
+              "rmse": 3.0052,
+              "r2": 0.272,
+              "n": 1415
+            },
+            "weighted_by_trains": {
+              "mae": 1.8809,
+              "rmse": 2.545,
+              "r2": 0.3608,
+              "n": 1428
+            }
+          }
+        }
+      },
+      "selected": {
+        "model": "random_forest",
+        "covid_treatment": "with_covid",
+        "best_params": {
+          "model__max_depth": 10,
+          "model__max_features": 0.33,
+          "model__min_samples_leaf": 20
+        },
+        "validation_mae": 2.0172,
+        "best_baseline": "baseline_train_mean",
+        "best_baseline_validation_mae": 2.6009
+      },
+      "interval": {
+        "alpha": 0.2,
+        "nominal_coverage": 0.8,
+        "cross_calibration_on_validation": {
+          "constant": {
+            "coverage": 0.799,
+            "mean_width_min": 6.0042,
+            "interval_score": 10.3454
+          },
+          "normalized": {
+            "coverage": 0.8025,
+            "mean_width_min": 6.3969,
+            "interval_score": 10.0917
+          }
+        },
+        "selected": "normalized",
+        "method": "normalized",
+        "q": 1.040294,
+        "sigma_floor": 1.819439
+      },
+      "permutation_importance_validation": [
+        {
+          "feature": "route (train mean / std)",
+          "mae_increase": 0.4165,
+          "std": 0.0328
+        },
+        {
+          "feature": "month_sin",
+          "mae_increase": 0.0501,
+          "std": 0.014
+        },
+        {
+          "feature": "rolling_mean_6",
+          "mae_increase": 0.0247,
+          "std": 0.0057
+        },
+        {
+          "feature": "lag_3",
+          "mae_increase": 0.0124,
+          "std": 0.0061
+        },
+        {
+          "feature": "lag_2",
+          "mae_increase": 0.0087,
+          "std": 0.0063
+        },
+        {
+          "feature": "month_cos",
+          "mae_increase": 0.0075,
+          "std": 0.0095
+        },
+        {
+          "feature": "rolling_mean_3",
+          "mae_increase": 0.007,
+          "std": 0.0036
+        },
+        {
+          "feature": "lag_12",
+          "mae_increase": 0.0061,
+          "std": 0.0046
+        },
+        {
+          "feature": "avg_journey_time_min",
+          "mae_increase": 0.0051,
+          "std": 0.0022
+        },
+        {
+          "feature": "n_scheduled_lag_2",
+          "mae_increase": 0.0019,
+          "std": 0.0046
+        },
+        {
+          "feature": "is_international",
+          "mae_increase": -0.0007,
+          "std": 0.0007
+        }
+      ],
+      "test": {
+        "point": {
+          "baseline_train_mean": {
+            "all_rows": {
+              "mae": 3.6569,
+              "rmse": 5.2881,
+              "r2": -0.2224,
+              "n": 2513
+            },
+            "min_30_trains": {
+              "mae": 3.6143,
+              "rmse": 5.218,
+              "r2": -0.2318,
+              "n": 2458
+            },
+            "weighted_by_trains": {
+              "mae": 3.2637,
+              "rmse": 4.6633,
+              "r2": -0.1747,
+              "n": 2513
+            }
+          },
+          "baseline_last_known_month_lag_2": {
+            "all_rows": {
+              "mae": 3.398,
+              "rmse": 4.671,
+              "r2": 0.0462,
+              "n": 2513
+            },
+            "min_30_trains": {
+              "mae": 3.3215,
+              "rmse": 4.5294,
+              "r2": 0.0719,
+              "n": 2458
+            },
+            "weighted_by_trains": {
+              "mae": 3.1031,
+              "rmse": 4.2068,
+              "r2": 0.044,
+              "n": 2513
+            }
+          },
+          "baseline_same_month_last_year": {
+            "all_rows": {
+              "mae": 3.2694,
+              "rmse": 4.5528,
+              "r2": 0.0939,
+              "n": 2513
+            },
+            "min_30_trains": {
+              "mae": 3.2028,
+              "rmse": 4.4248,
+              "r2": 0.1142,
+              "n": 2458
+            },
+            "weighted_by_trains": {
+              "mae": 2.9475,
+              "rmse": 3.995,
+              "r2": 0.1379,
+              "n": 2513
+            }
+          },
+          "selected_model": {
+            "all_rows": {
+              "mae": 2.7455,
+              "rmse": 3.9547,
+              "r2": 0.3163,
+              "n": 2513
+            },
+            "min_30_trains": {
+              "mae": 2.6926,
+              "rmse": 3.864,
+              "r2": 0.3245,
+              "n": 2458
+            },
+            "weighted_by_trains": {
+              "mae": 2.4734,
+              "rmse": 3.5218,
+              "r2": 0.33,
+              "n": 2513
+            }
+          }
+        },
+        "interval": {
+          "all_rows": {
+            "coverage": 0.6844,
+            "mean_width_min": 6.4383,
+            "interval_score": 14.6268,
+            "n": 2513
+          },
+          "min_30_trains": {
+            "coverage": 0.6871,
+            "mean_width_min": 6.3678,
+            "interval_score": 14.3622,
+            "n": 2458
+          },
+          "routes_seen_in_train": {
+            "coverage": 0.6844,
+            "mean_width_min": 6.4383,
+            "interval_score": 14.6268,
+            "n": 2513
+          },
+          "routes_unseen_in_train": {
+            "n": 0
+          },
+          "unseen_routes_count": 0
+        },
+        "excluded_by_history_rule": {
+          "rows": 70,
+          "rows_on_routes_unseen_in_train": 66,
+          "routes_unseen_in_train": 16,
+          "note": "No prediction is made for these rows: they lack at least one history feature (routes unseen in train start in 2025 and have no 12-month history), so interval coverage cannot be measured for them under the validated protocol."
+        }
+      }
+    }
+  }
+}

@@ -18,10 +18,17 @@ myfirstproject/
 # Raw and generated data (download it yourself, see README)
 dataset.csv
 cleaned_dataset.csv
-data/
+data/*
 *.csv
+# Versioned reference table (station coordinates, ODbL, see README)
+!data/reference/
+!data/reference/stations.csv
 
 # Editors / OS
 .vscode/
 .idea/
 .DS_Store
+
+# Test coverage data
+.coverage
+htmlcov/
