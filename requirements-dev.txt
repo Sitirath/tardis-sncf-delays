@@ -1,0 +1,6 @@
+# Development tools: lint/format, tests, notebooks.
+-r requirements.txt
+ruff==0.17.6
+pytest==9.2.0
+jupyter==1.1.1
+ipykernel==7.4.0

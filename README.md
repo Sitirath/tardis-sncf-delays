@@ -23,7 +23,7 @@ https://ressources.data.sncf.com/explore/dataset/regularite-mensuelle-tgv-aqst/
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirement.txt
+pip install -r requirements.txt
 ```
 
 1. Run `tardis_eda.ipynb` to clean the data; it writes `cleaned_dataset.csv`.
