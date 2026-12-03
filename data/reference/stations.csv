@@ -1,0 +1,60 @@
+station,official_name,latitude,longitude,placement,source,note
+AIX EN PROVENCE TGV,Aix-en-Provence TGV,43.455237,5.317534,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+ANGERS SAINT LAUD,Angers Saint-Laud,47.464647,-0.55682,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+ANGOULEME,Angoulême,45.653572,0.164608,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+ANNECY,Annecy,45.901965,6.121835,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+ARRAS,Arras,50.286673,2.781942,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+AVIGNON TGV,Avignon TGV,43.921586,4.786079,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+BARCELONA,,,,not_placed,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)","Foreign station, not in the source: not placed."
+BELLEGARDE (AIN),Bellegarde-sur-Valserine,46.109425,5.823483,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+BESANCON FRANCHE COMTE TGV,Besançon Franche-Comté TGV,47.307361058531725,5.953195095062256,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+BORDEAUX ST JEAN,Bordeaux Saint-Jean,44.825873,-0.556697,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+BREST,Brest,48.38811,-4.478903,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+CHAMBERY CHALLES LES EAUX,Chambéry - Challes-les-Eaux,45.571302,5.919547,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+DIJON VILLE,Dijon,47.32337,5.027208,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+DOUAI,Douai,50.371677,3.089986,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+DUNKERQUE,Dunkerque,51.03047,2.368961,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+FRANCFORT,,,,not_placed,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)","Foreign station, not in the source: not placed."
+GENEVE,,,,not_placed,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)","Foreign station, not in the source: not placed."
+GRENOBLE,Grenoble,45.191493,5.714584,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+ITALIE,,,,not_placed,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)","Grouped label for Italy in the source data, not a station: not placed."
+LA ROCHELLE VILLE,La Rochelle,46.15269,-1.145305,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+LAUSANNE,,,,not_placed,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)","Foreign station, not in the source: not placed."
+LAVAL,Laval,48.076206,-0.760907,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+LE CREUSOT MONTCEAU MONTCHANIN,Le Creusot - Montceau-les-Mines - Montchanin TGV,46.765343,4.499513,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+LE MANS,Le Mans,47.995689,0.192578,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+LILLE,Lille Flandres / Lille Europe,50.637901,3.072833,midpoint,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",The dataset does not say whether Lille Flandres or Lille Europe is meant: point placed at the midpoint of the two stations.
+LYON PART DIEU,Lyon Part Dieu,45.760559,4.859355,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+MACON LOCHE,Mâcon Loché TGV,46.282884,4.778876,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+MADRID,,,,not_placed,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)","Foreign station, not in the source: not placed."
+MARNE LA VALLEE,Marne-la-Vallée Chessy,48.869856,2.78272,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+MARSEILLE ST CHARLES,Marseille Saint-Charles,43.302666,5.380407,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+METZ,Metz,49.109545,6.176593,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+MONTPELLIER,Montpellier Saint-Roch,43.604738,3.880674,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Placed at Montpellier Saint-Roch; Montpellier Sud de France is a few km away.
+MULHOUSE VILLE,Mulhouse,47.742224,7.342396,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+NANCY,Nancy,48.689861,6.174583,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+NANTES,Nantes,47.216148,-1.542356,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+NICE VILLE,Nice,43.704556,7.261904,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+NIMES,Nîmes,43.832291,4.365845,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+PARIS EST,Paris Est,48.876742,2.358424,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+PARIS LYON,Paris Gare de Lyon,48.844888,2.37352,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+PARIS MONTPARNASSE,Paris Montparnasse,48.841172,2.320514,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+PARIS NORD,Paris Gare du Nord,48.880185,2.355151,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+PARIS VAUGIRARD,Paris Montparnasse,48.841172,2.320514,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Paris Vaugirard is a hall of Paris Montparnasse: Montparnasse coordinates used.
+PERPIGNAN,Perpignan,42.696292,2.879779,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+POITIERS,Poitiers,46.582275,0.333241,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+QUIMPER,Quimper,47.994455,-4.092103,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+REIMS,Reims,49.258978,4.024435,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+RENNES,Rennes,48.103517,-1.672744,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+SAINT ETIENNE CHATEAUCREUX,Saint-Étienne Châteaucreux,45.443366,4.399722,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+ST MALO,Saint-Malo,48.646859,-2.004158,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+ST PIERRE DES CORPS,Saint-Pierre-des-Corps,47.386099,0.72355,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+STRASBOURG,Strasbourg,48.584967,7.734584,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+STUTTGART,,,,not_placed,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)","Foreign station, not in the source: not placed."
+TOULON,Toulon,43.12837,5.929293,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+TOULOUSE MATABIAU,Toulouse Matabiau,43.611206,1.453616,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+TOURCOING,Tourcoing,50.71683,3.16804,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+TOURS,Tours,47.389781,0.693703,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+VALENCE ALIXAN TGV,Valence TGV Rhône-Alpes Sud,44.991545,4.978703,manual,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",Manual match validated by the project owner (names differ).
+VANNES,Vannes,47.665169,-2.75245,automatic,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)",
+ZURICH,,,,not_placed,"Gares & Connexions, « Gares de voyageurs », SNCF open data (ODbL)","Foreign station, not in the source: not placed."

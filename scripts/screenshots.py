@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 
 PAGES = {
     "overview": "",
+    "map": "map",
     "forecast": "forecast",
     "compare": "compare",
     "method": "method",
@@ -39,7 +40,16 @@ def wait_rendered(page, timeout_ms: int = 120_000) -> None:
                  .every(e => e.querySelector('canvas, svg'))""",
         timeout=timeout_ms,
     )
-    page.wait_for_timeout(1500)
+    page.wait_for_function(
+        """() => [...document.querySelectorAll('.js-plotly-plot')]
+                 .every(e => e.querySelector('canvas'))""",
+        timeout=timeout_ms,
+    )
+    try:  # map tiles load asynchronously
+        page.wait_for_load_state("networkidle", timeout=15_000)
+    except Exception:
+        pass
+    page.wait_for_timeout(2500)
 
 
 def main() -> None:
@@ -53,7 +63,7 @@ def main() -> None:
         browser = p.chromium.launch(channel="chrome", headless=True)
         for device, viewport, names in (
             ("desktop", DESKTOP, PAGES),
-            ("mobile", MOBILE, ["overview", "forecast"]),
+            ("mobile", MOBILE, ["overview", "map", "forecast"]),
         ):
             context = browser.new_context(viewport=viewport, device_scale_factor=1)
             page = context.new_page()
