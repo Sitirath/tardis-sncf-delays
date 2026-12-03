@@ -7,28 +7,49 @@ The project started on April 12, 2025 and ended on May 23, 2025.
 
 ## Data
 
-The dataset is not included in this repository. The project uses the SNCF open data
-dataset **"Régularité mensuelle TGV par liaisons"** (license: ODbL):
+**Source:** [« Régularité mensuelle TGV par liaisons »](https://ressources.data.sncf.com/explore/dataset/regularite-mensuelle-tgv-aqst/),
+published by **SNCF Voyageurs** on the SNCF open data portal.
 
-https://ressources.data.sncf.com/explore/dataset/regularite-mensuelle-tgv-aqst/
+**License:** [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
+The data is not stored in this repository: it is downloaded by a script. Any database
+derived from it and shared publicly must also be released under the ODbL, with attribution
+to SNCF Voyageurs.
 
-1. Export it as CSV (semicolon-separated) from the page above.
-2. Save it as `dataset.csv` at the root of the project.
-3. The code expects English column names (`Date`, `Service`, `Departure station`,
-   `Arrival station`, ...). The open data export uses French field names
-   (`date`, `service`, `gare_depart`, `gare_arrivee`, ...), so rename the columns first.
+One row = one TGV route (departure station, arrival station, service) for one month.
 
-## Usage
+### Reproducible pipeline
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
+
+python scripts/download_data.py   # -> data/raw/regularite-mensuelle-tgv-aqst.csv
+python -m tardis.cleaning         # -> data/processed/tgv_regularity_clean.csv
+                                  #    data/processed/cleaning_report.json
 ```
 
-1. Run `tardis_eda.ipynb` to clean the data; it writes `cleaned_dataset.csv`.
-2. Explore the analysis in `tardis_model.ipynb`.
-3. Start the dashboard: `streamlit run tardis_dashboard.py`
+### Cleaning rules (`tardis/cleaning.py`)
+
+- French column names are renamed to English (`COLUMN_MAP`); the script stops if the
+  source schema changes.
+- Target: `avg_delay_all_arrival_min` (source: `retard_moyen_tous_trains_arrivee`), the
+  average arrival delay of **all** trains of the route that month, in minutes.
+- The 3 free-text comment columns are dropped (94.6 % to 100 % missing).
+- Types: `month` parsed as a date, counts as integers, station names stripped and upper-cased.
+- Rows removed, in order: exact duplicates, duplicates on the key
+  (month, departure, arrival, service), months with no scheduled train, and rows whose
+  target is below **-10 min** (an average arrival more than 10 minutes early is treated as
+  a data error; smaller negative values are kept).
+- Unusually high delays are **flagged, not removed** (`suspect_high_delay`, target above
+  Q3 + 3 × IQR).
+- The number of rows removed by each rule and the missing-value rate per column (before and
+  after) are written to `cleaning_report.json`.
+
+### Legacy v1 workflow
+
+The original team notebooks (`tardis_eda.ipynb`, `tardis_model.ipynb`) and dashboard
+(`tardis_dashboard.py`) are kept for reference and will be replaced during the v2 rework.
 
 ## Credits
 
