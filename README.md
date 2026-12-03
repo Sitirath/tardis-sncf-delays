@@ -26,9 +26,12 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-python scripts/download_data.py   # -> data/raw/regularite-mensuelle-tgv-aqst.csv
+python -m tardis.data            # -> data/raw/regularite-mensuelle-tgv-aqst.csv
 python -m tardis.cleaning         # -> data/processed/tgv_regularity_clean.csv
                                   #    data/processed/cleaning_report.json
+python -m tardis.model            # -> model.joblib, results/metrics.json
+
+streamlit run app/dashboard.py    # dashboard (downloads and cleans the data if missing)
 ```
 
 ### Cleaning rules (`tardis/cleaning.py`)
@@ -50,10 +53,10 @@ python -m tardis.cleaning         # -> data/processed/tgv_regularity_clean.csv
 
 ### Legacy v1 files
 
-`tardis_eda.ipynb`, `tardis_model.ipynb` and `tardis_dashboard.py` are the original team
-files, kept for reference only. They are **not** part of the v2 pipeline and do not run on
-its output (they expect the v1 file names and column names). They will be replaced during
-the rework.
+`tardis_eda.ipynb` and `tardis_model.ipynb` are the original team notebooks, kept for
+reference only. They are **not** part of the v2 pipeline and do not run on its output (they
+expect the v1 file names and column names). The v1 dashboard (`tardis_dashboard.py`) has
+been replaced by `app/dashboard.py`.
 
 ## Credits
 
