@@ -4,3 +4,4 @@ ruff==0.17.6
 pytest==9.2.0
 jupyter==1.1.1
 ipykernel==7.4.0
+playwright==1.65.3  # dashboard screenshots (scripts/screenshots.py)
