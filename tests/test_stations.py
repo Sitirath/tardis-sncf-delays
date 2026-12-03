@@ -92,3 +92,28 @@ def test_route_segments_merge_directions_and_count_exclusions():
     # Weighted by trains over both directions: (2*100 + 6*300) / 400 = 5.0
     assert seg.loc[0, "avg_delay_min"] == pytest.approx(5.0)
     assert seg.loc[0, "trains"] == 400
+
+
+def test_build_stations_matching_rules():
+    from tardis.geo import build_stations, normalize
+
+    gares = pd.DataFrame(
+        {
+            "nom": ["Angers Saint-Laud", "Paris Gare de Lyon", "Lille Flandres", "Lille Europe",
+                    "Montpellier Saint-Roch", "Paris Montparnasse"],
+            "latitude": [47.0, 48.8, 50.0, 51.0, 43.6, 48.84],
+            "longitude": [-0.5, 2.37, 3.0, 4.0, 3.88, 2.32],
+        }
+    )  # fmt: skip
+    names = ["ANGERS SAINT LAUD", "PARIS LYON", "LILLE", "MONTPELLIER", "PARIS VAUGIRARD",
+             "ITALIE"]  # fmt: skip
+    out = build_stations(names, gares).set_index("station")
+    assert normalize("Angers Saint-Laud") == normalize("ANGERS ST LAUD") == "ANGERS ST LAUD"
+    assert out.loc["ANGERS SAINT LAUD", "placement"] == "automatic"
+    assert out.loc["PARIS LYON", "official_name"] == "Paris Gare de Lyon"
+    assert out.loc["LILLE", ["latitude", "longitude"]].tolist() == [50.5, 3.5]
+    assert out.loc["PARIS VAUGIRARD", "official_name"] == "Paris Montparnasse"
+    assert out.loc["ITALIE", "placement"] == "not_placed"
+    assert pd.isna(out.loc["ITALIE", "latitude"])
+    with pytest.raises(ValueError, match="0 matches"):
+        build_stations(["NOWHERE"], gares)
