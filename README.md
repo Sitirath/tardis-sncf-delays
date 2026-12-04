@@ -6,6 +6,11 @@
 with 80 % intervals whose real coverage is reported, from SNCF open data — explored in a
 Streamlit dashboard.**
 
+### ▶ [Live demo: tardis-sitirath.streamlit.app](https://tardis-sitirath.streamlit.app)
+
+> The first visit can take about twenty seconds, and the app may be asleep if nobody has
+> opened it recently.
+
 ![Dashboard demo](docs/img/dashboard_demo.gif)
 
 This repository is a personal rework (v2) of the Epitech team project "Tardis" (G-AIA-210,
